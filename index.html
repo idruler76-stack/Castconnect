@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CastConnect - Bridging Actors & Movie Production Teams</title>
+  <meta name="description" content="CastConnect is a premium, NoSQL-powered audition matching platform connecting movie directors and aspiring actors. Find your next role with smart matching percentage calculations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a class="logo" id="nav-logo-link">
+        <div class="logo-icon">C</div>
+        CastConnect
+      </a>
+      <nav>
+        <ul id="nav-links">
+          <li><a id="nav-home">Home</a></li>
+          <li><a id="nav-explore">Explore Auditions</a></li>
+          <li><a id="nav-founder">Founder</a></li>
+          <li><a id="nav-login-btn" class="nav-btn">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- LANDING VIEW (HOME) -->
+    <section id="view-landing" class="view-section active">
+      <div class="hero">
+        <div class="hero-tagline">CastConnect Casting Platform</div>
+        <h1>Where Cinematic Vision<br>Meets Acting Talent</h1>
+        <p>A smart audition platform connecting movie production teams with aspiring actors. Register your profile, list your skills, and let our intelligent matching engine connect you to the perfect script.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" id="cta-get-started">Get Started Now</button>
+          <button class="btn btn-secondary" id="cta-learn-more">Explore Open Castings</button>
+        </div>
+      </div>
+
+      <!-- Features Showcase Grid -->
+      <div class="features-grid">
+        <div class="feature-card glass glow-purple">
+          <div class="feature-icon">★</div>
+          <h3>Smart Profile Matching</h3>
+          <p>Actors register their detailed physical profile, language fluencies, and experience, allowing casting agents to filter by key criteria instantly.</p>
+        </div>
+        <div class="feature-card glass glow-cyan">
+          <div class="feature-icon">🎬</div>
+          <h3>Dynamic Match Score</h3>
+          <p>Our system calculates a percentage match between an actor's profile and audition requirements, highlighting top applicants automatically.</p>
+        </div>
+        <div class="feature-card glass glow-purple">
+          <div class="feature-icon">🔒</div>
+          <h3>NoSQL Architecture</h3>
+          <p>Built with robust models mimicking NoSQL document databases to ensure rapid performance, scaling, and flexible schema structures.</p>
+        </div>
+      </div>
+
+      <!-- Founder Section -->
+      <section id="section-founder" class="founder-section glass glow-purple">
+        <div class="founder-bg-glow"></div>
+        <div class="founder-grid">
+          <div class="founder-img-wrapper">
+            <img src="founder.jpg" alt="Founder REVANTH" class="founder-img">
+            <div class="founder-badge">FOUNDER & CEO</div>
+          </div>
+          <div class="founder-content">
+            <h2>Founder REVANTH</h2>
+            <div class="founder-title">Visionary Behind CastConnect</div>
+            <p class="founder-quote">"Finding the perfect face for a character shouldn't be about endless scrolls and manual filters. It's about finding the absolute perfect match in values, traits, and skills, instantly."</p>
+            <p class="founder-bio">REVANTH is a tech innovator and cinema enthusiast who built CastConnect to break the barriers of traditional casting. By combining NoSQL database structures with matching algorithms, CastConnect empowers movie directors to post auditions with micro-level requirements and allows actors to find roles matching their age, height, skin tone, languages, and acting experience directly.</p>
+            <button class="btn btn-primary" id="btn-founder-contact">Learn About Our Vision</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- AUTHENTICATION VIEW (LOGIN/REGISTER) -->
+    <section id="view-auth" class="view-section">
+      <div class="auth-container glass glow-purple">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login-trigger">Sign In</button>
+          <button class="auth-tab" id="tab-register-trigger">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="auth-form active-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="form-register" class="auth-form" style="display: none;">
+          <div class="form-group">
+            <label>Select User Role</label>
+            <div class="role-selector-wrapper">
+              <div class="role-card-opt selected" id="role-opt-actor" data-role="actor">
+                <h4>Actor</h4>
+                <p>Apply for roles</p>
+              </div>
+              <div class="role-card-opt" id="role-opt-team" data-role="movieTeam">
+                <h4>Movie Team</h4>
+                <p>Post auditions</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-name">Full Name / Production Name</label>
+            <input type="text" id="reg-name" required placeholder="e.g. John Doe / Red Chillies Ent.">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required placeholder="••••••••">
+          </div>
+
+          <!-- Actor Specific Fields -->
+          <div id="actor-fields-group">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="actor-age">Age (years)</label>
+                <input type="number" id="actor-age" placeholder="25" min="1" max="100">
+              </div>
+              <div class="form-group">
+                <label for="actor-height">Height (cm)</label>
+                <input type="number" id="actor-height" placeholder="175" min="50" max="250">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="actor-skin-tone">Skin Tone</label>
+              <select id="actor-skin-tone">
+                <option value="Fair">Fair</option>
+                <option value="Wheatish">Wheatish</option>
+                <option value="Dusky">Dusky</option>
+                <option value="Dark">Dark</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="actor-languages">Languages Spoken (comma separated)</label>
+              <input type="text" id="actor-languages" placeholder="English, Telugu, Hindi">
+            </div>
+
+            <div class="form-group">
+              <label for="actor-experience">Acting Experience (years)</label>
+              <input type="number" id="actor-experience" placeholder="3" min="0" max="50">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ACTOR DASHBOARD VIEW -->
+    <section id="view-actor-dashboard" class="view-section">
+      <div class="dashboard-grid">
+        <!-- Sidebar profile details -->
+        <aside class="profile-card glass glow-purple">
+          <div class="profile-avatar" id="actor-avatar">A</div>
+          <h3 id="actor-name-display">Actor Name</h3>
+          <p class="subtitle">Aspiring Actor</p>
+          <div class="profile-details-list">
+            <div class="profile-detail-item">
+              <span class="label">Age</span>
+              <span class="val" id="profile-age">25 yrs</span>
+            </div>
+            <div class="profile-detail-item">
+              <span class="label">Height</span>
+              <span class="val" id="profile-height">178 cm</span>
+            </div>
+            <div class="profile-detail-item">
+              <span class="label">Skin Tone</span>
+              <span class="val" id="profile-skintone">Wheatish</span>
+            </div>
+            <div class="profile-detail-item">
+              <span class="label">Languages</span>
+              <span class="val" id="profile-languages">English</span>
+            </div>
+            <div class="profile-detail-item">
+              <span class="label">Experience</span>
+              <span class="val" id="profile-experience">3 Years</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main listings area -->
+        <div class="dashboard-main-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>Open Auditions</h2>
+              <p>Find roles that match your traits and apply directly</p>
+            </div>
+            <!-- Search and filters -->
+            <div class="filters-bar">
+              <input type="text" class="search-input" id="audition-search" placeholder="Search by movie title or role...">
+              <select class="filter-select" id="match-filter">
+                <option value="all">All Match Rates</option>
+                <option value="high">High Match (>= 80%)</option>
+                <option value="medium">Medium Match (50-79%)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Audition postings grid -->
+          <div class="auditions-grid" id="actor-auditions-list">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIE TEAM DASHBOARD VIEW -->
+    <section id="view-team-dashboard" class="view-section">
+      <div class="dashboard-grid">
+        <!-- Sidebar stats -->
+        <aside class="profile-card glass glow-cyan">
+          <div class="profile-avatar" id="team-avatar">M</div>
+          <h3 id="team-name-display">Production Studio</h3>
+          <p class="subtitle">Casting Director</p>
+          <div class="profile-details-list">
+            <div class="profile-detail-item">
+              <span class="label">Posted Auditions</span>
+              <span class="val" id="stats-auditions-count">0</span>
+            </div>
+            <div class="profile-detail-item">
+              <span class="label">Total Applicants</span>
+              <span class="val" id="stats-applicants-count">0</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-open-post-modal" style="width: 100%; margin-top: 1.5rem;">+ Post New Audition</button>
+        </aside>
+
+        <!-- Main roles managed -->
+        <div class="dashboard-main-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>Manage Auditions</h2>
+              <p>Review applicants, match percentages, and post casting calls</p>
+            </div>
+          </div>
+
+          <!-- Auditions Grid for Movie Teams -->
+          <div class="auditions-grid" id="team-auditions-list">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: POST AUDITION -->
+  <div class="modal-overlay" id="modal-post-audition">
+    <div class="modal-content glass glow-cyan">
+      <button class="modal-close" id="btn-close-post-modal">&times;</button>
+      <h2>Post New Audition Requirement</h2>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">Define parameters so the system can calculate candidate match percentages.</p>
+      
+      <form id="form-post-audition">
+        <div class="form-group">
+          <label for="post-title">Audition Title / Role Name</label>
+          <input type="text" id="post-title" required placeholder="e.g. Lead Heroine / Antagonist">
+        </div>
+        <div class="form-group">
+          <label for="post-desc">Role Description</label>
+          <textarea id="post-desc" rows="3" required placeholder="Describe the scene, emotional depth, or characters traits..."></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="post-age-min">Min Age (years)</label>
+            <input type="number" id="post-age-min" required placeholder="18">
+          </div>
+          <div class="form-group">
+            <label for="post-age-max">Max Age (years)</label>
+            <input type="number" id="post-age-max" required placeholder="30">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="post-height-min">Min Height (cm)</label>
+            <input type="number" id="post-height-min" required placeholder="165">
+          </div>
+          <div class="form-group">
+            <label for="post-height-max">Max Height (cm)</label>
+            <input type="number" id="post-height-max" required placeholder="185">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-skintone">Required Skin Tone</label>
+          <select id="post-skintone">
+            <option value="Fair">Fair</option>
+            <option value="Wheatish">Wheatish</option>
+            <option value="Dusky">Dusky</option>
+            <option value="Dark">Dark</option>
+            <option value="Any">Any Skin Tone</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="post-languages">Required Languages (comma separated)</label>
+          <input type="text" id="post-languages" required placeholder="e.g. Telugu, English">
+        </div>
+
+        <div class="form-group">
+          <label for="post-experience">Minimum Acting Experience (years)</label>
+          <input type="number" id="post-experience" required placeholder="e.g. 1" min="0">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Publish Audition</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW APPLICANTS -->
+  <div class="modal-overlay" id="modal-view-applicants">
+    <div class="modal-content glass glow-purple" style="max-width: 700px;">
+      <button class="modal-close" id="btn-close-applicants-modal">&times;</button>
+      <h2 id="applicants-modal-title">Applicants List</h2>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">Showing all actor applications sorted by computed matching percentage.</p>
+      
+      <div class="applicant-list">
+        <!-- Table header -->
+        <div class="applicant-row" style="border-bottom: 2px solid var(--panel-border); font-weight: 700; color: var(--text-secondary);">
+          <div>Actor Details</div>
+          <div>Age / Ht</div>
+          <div>Languages</div>
+          <div>Match Score</div>
+        </div>
+        <div id="applicants-rows-container">
+          <!-- Dynamically populated rows -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <footer>
+    <div class="footer-logo">CastConnect</div>
+    <p>&copy; 2026 CastConnect Platform. Designed for director accessibility and actor empowerment.</p>
+    <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-muted);">Founder & Visionary: REVANTH</p>
+  </footer>
+
+  <!-- Toast system -->
+  <div class="toast" id="toast-banner">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-text">Notification message</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
